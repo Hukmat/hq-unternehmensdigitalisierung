@@ -56,7 +56,17 @@ Der Speicher ist eine Datei. Auf Hosts mit flüchtigem Dateisystem (z. B. Vercel
 Dann entweder `DATA_DIR` auf ein dauerhaftes Volume legen (z. B. Railway, Render, eigener Server)
 oder `lib/store.ts` gegen eine Datenbank tauschen. Die E-Mail an das Team kommt in jedem Fall an.
 
-## Railway einrichten
+## Vercel einrichten
+
+1. Auf vercel.com mit GitHub anmelden.
+2. Add New → Project → dieses Repository importieren. Framework „Next.js“ wird erkannt, nichts ändern.
+3. Vor „Deploy“ unter Environment Variables die SMTP-Variablen aus „E-Mail einrichten“ eintragen.
+4. Deploy. Die Adresse steht danach im Dashboard, eine eigene Domain kommt unter Settings → Domains dazu.
+
+Auf Vercel ist nur `/tmp` beschreibbar und flüchtig. Darum zählt eine Anfrage dort erst als angekommen,
+wenn die E-Mail versendet wurde. Ohne SMTP-Daten zeigt das Formular einen Fehler mit der Telefonnummer, statt Anfragen zu verlieren.
+
+## Railway einrichten (Alternative mit dauerhaftem Speicher)
 
 1. Auf railway.com mit GitHub anmelden, Hobby-Plan wählen.
 2. New Project → Deploy from GitHub repo → dieses Repository.

@@ -51,7 +51,7 @@ export async function notify(a: Anfrage, ref: string): Promise<MailErgebnis> {
   const text = summary(a, ref);
 
   if (!mailConfigured()) {
-    await writePreview(ref, `Betreff: ${subject}\n\n${text}`);
+    await writePreview(ref, `Betreff: ${subject}\n\n${text}`).catch(() => undefined);
     await logMail(ref, "vorschau");
     return { status: "vorschau" };
   }

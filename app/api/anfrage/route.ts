@@ -39,14 +39,15 @@ export async function POST(req: Request) {
   if (prev) return json({ ok: true, ref: prev.ref, duplicate: true });
 
   const ref = newRef();
-  try {
-    await save({ ref, key, zeit: new Date().toISOString(), anfrage: v.anfrage });
-  } catch {
-    return json({ ok: false, error: "Die Anfrage konnte gerade nicht gespeichert werden. Ihre Eingaben bleiben erhalten." }, 503);
-  }
-
+  const saved = await save({ ref, key, zeit: new Date().toISOString(), anfrage: v.anfrage }).then(() => true, () => false);
   const mail = await notify(v.anfrage, ref).catch(() => ({ status: "fehlgeschlagen" as const }));
-  return json({ ok: true, ref, testmodus: mail.status === "vorschau" });
+
+  // Erfolg nur, wenn die Anfrage mindestens auf einem Weg sicher angekommen ist.
+  // Auf Vercel ist der Dateispeicher flüchtig, dort zählt nur die versendete E-Mail.
+  if (mail.status === "gesendet" || (saved && !process.env.VERCEL)) {
+    return json({ ok: true, ref, testmodus: mail.status === "vorschau" });
+  }
+  return json({ ok: false, error: "Die Anfrage konnte gerade nicht übermittelt werden. Ihre Eingaben bleiben erhalten, bitte versuchen Sie es erneut." }, 503);
 }
 
 export function GET() {

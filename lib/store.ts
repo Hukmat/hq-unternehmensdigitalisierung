@@ -3,8 +3,8 @@ import path from "node:path";
 import crypto from "node:crypto";
 import type { Anfrage } from "./validate";
 
-/** Speicherort. Auf Hosts mit flüchtigem Dateisystem DATA_DIR auf ein dauerhaftes Volume legen. */
-export const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), "data");
+/** Speicherort. Auf Vercel ist nur /tmp beschreibbar und flüchtig: dort ist die E-Mail der maßgebliche Kanal. */
+export const DATA_DIR = process.env.DATA_DIR || (process.env.VERCEL ? "/tmp/hq-data" : path.join(process.cwd(), "data"));
 const FILE = () => path.join(DATA_DIR, "anfragen.jsonl");
 const MAILLOG = () => path.join(DATA_DIR, "mail-status.jsonl");
 
