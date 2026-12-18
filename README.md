@@ -56,6 +56,17 @@ Der Speicher ist eine Datei. Auf Hosts mit flüchtigem Dateisystem (z. B. Vercel
 Dann entweder `DATA_DIR` auf ein dauerhaftes Volume legen (z. B. Railway, Render, eigener Server)
 oder `lib/store.ts` gegen eine Datenbank tauschen. Die E-Mail an das Team kommt in jedem Fall an.
 
+## Railway einrichten
+
+1. Auf railway.com mit GitHub anmelden, Hobby-Plan wählen.
+2. New Project → Deploy from GitHub repo → dieses Repository.
+3. Im Service: Settings → Region in Europa wählen.
+4. Rechtsklick auf den Service → Attach Volume, Mount Path `/data`.
+5. Variables: `DATA_DIR=/data` sowie die SMTP-Variablen aus „E-Mail einrichten“.
+6. Settings → Networking → Generate Domain (später eigene Domain unter Custom Domain).
+
+`railway.json` legt Build, Start und Healthcheck fest. Jeder Push auf `main` wird automatisch ausgerollt.
+
 ## Vor dem Livegang offen
 
 - Impressum: Kleinunternehmerregelung nach § 19 UStG ist eingetragen (`impressum.kleinunternehmer` in `config.js`).
