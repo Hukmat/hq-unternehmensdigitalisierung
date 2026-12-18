@@ -12,7 +12,7 @@ window.HQ_CONFIG = {
   anschrift: "Rolandstraße 27, 32547 Bad Oeynhausen",
   kalenderLink: null,
   social: {},
-  impressum: { anbieter: "Hukmat Qoulo", rechtsform: "Einzelunternehmen (Kleingewerbe)", vertreten: "Hukmat Qoulo", register: null, ustId: null },
+  impressum: { anbieter: "Hukmat Qoulo", rechtsform: "Einzelunternehmen (Kleingewerbe)", vertreten: "Hukmat Qoulo", register: null, ustId: null, kleinunternehmer: true },
   testmodus: false,     // true = Vorschau ohne Server (Anfragen werden nicht übertragen)
   apiEndpoint: "/api/anfrage",
   auswahlSpeicherTage: 30,

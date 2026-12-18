@@ -58,7 +58,7 @@ oder `lib/store.ts` gegen eine Datenbank tauschen. Die E-Mail an das Team kommt 
 
 ## Vor dem Livegang offen
 
-- Impressum: USt-IdNr. oder Hinweis auf die Kleinunternehmerregelung ergänzen (`impressum.ustId` in `config.js`).
+- Impressum: Kleinunternehmerregelung nach § 19 UStG ist eingetragen (`impressum.kleinunternehmer` in `config.js`).
 - Rechtliche Prüfung von Impressum und Datenschutz.
 - SMTP-Zugangsdaten setzen und eine Testanfrage schicken.
 - Domain in `config.js` eintragen.

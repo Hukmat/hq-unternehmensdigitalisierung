@@ -1306,7 +1306,7 @@ function legalHTML(which) {
     <h2>Angaben gemäß § 5 DDG</h2><p>${esc(im.anbieter)}<br>${esc(C.firma)}<br>${esc(C.anschrift).replace(", ", "<br>")}</p>
     <h2>Rechtsform</h2><p>${esc(im.rechtsform)}</p>
     <h2>Kontakt</h2><p>Telefon: <span class="num">${esc(C.telefon)}</span><br>E-Mail: ${esc(C.email)}</p>
-    <h2>Umsatzsteuer</h2><p>${im.ustId ? "USt-IdNr.: " + esc(im.ustId) : T.replace("Angabe fehlt, vor Veröffentlichung ergänzen", "Bitte klären: USt-IdNr. oder Hinweis auf Kleinunternehmerregelung")}</p>
+    <h2>Umsatzsteuer</h2><p>${im.ustId ? "USt-IdNr.: " + esc(im.ustId) : im.kleinunternehmer ? "Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung)." : T.replace("Angabe fehlt, vor Veröffentlichung ergänzen", "Bitte klären: USt-IdNr. oder Hinweis auf Kleinunternehmerregelung")}</p>
     <h2>Verantwortlich für den Inhalt</h2><p>${esc(im.vertreten)}, Anschrift wie oben</p>
     <div class="notice" style="margin-top:28px">Vor dem Livegang bitte rechtlich prüfen lassen.</div></div>`;
   return `<section class="phead"><div class="wrap"><h1>Datenschutz</h1></div></section><div class="wrap legal">
