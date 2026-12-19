@@ -1079,10 +1079,9 @@ function anfrageHTML() {
     <aside class="side">
       <div class="box"><h3>Ihre Auswahl</h3><ul class="picked" id="picked"></ul><a class="tlink" href="#ki-agenten">Weitere Agenten wählen</a></div>
       <div class="box dark"><h3>Lieber direkt?</h3><p style="color:#cfd5e0;margin-bottom:12px">Telefon <a class="num" href="${esc(C.telefonLink)}">${esc(C.telefon)}</a></p>
-        <button class="btn ghost sm" id="waOpen" aria-expanded="false" aria-controls="waBox">Per WhatsApp schreiben</button>
-        <div class="wa" id="waBox" hidden><label class="sr" for="waText">Nachricht für WhatsApp</label>
+        <div class="wa" id="waBox"><label for="waText" style="color:#cfd5e0;font-size:.9rem">Oder per WhatsApp schreiben</label>
           <textarea id="waText" rows="3" style="border-radius:8px;padding:10px;background:#ffffff14;color:#fff;border:1px solid #ffffff33">Hallo, ich interessiere mich für Ihre Leistungen und bitte um eine kurze Rückmeldung.</textarea>
-          <a class="btn cobalt sm" id="waGo" href="#" target="_blank" rel="noopener">WhatsApp öffnen${ARR}</a>
+          <a class="btn cobalt sm" id="waGo" href="${esc(C.whatsapp + "?text=" + encodeURIComponent("Hallo, ich interessiere mich für Ihre Leistungen und bitte um eine kurze Rückmeldung."))}" target="_blank" rel="noopener">WhatsApp öffnen${ARR}</a>
           <small style="color:#a8b0bd">Bitte keine sensiblen Angaben per WhatsApp senden.</small></div></div>
     </aside></div>`;
 }
@@ -1289,8 +1288,9 @@ function initAnfrage() {
   }));
   $("#picked").addEventListener("click", e => { const r = e.target.closest("[data-rmp]"); if (r) removeId(r.dataset.rmp); });
   const waUpd = () => { $("#waGo").href = C.whatsapp + "?text=" + encodeURIComponent($("#waText").value.slice(0, 500)); };
-  $("#waOpen").addEventListener("click", e => { const b = $("#waBox"); b.hidden = !b.hidden; e.currentTarget.setAttribute("aria-expanded", !b.hidden); waUpd(); });
   $("#waText").addEventListener("input", waUpd);
+  $("#waGo").addEventListener("click", waUpd); // Link immer mit dem aktuellen Text öffnen
+  waUpd();
 }
 
 /* ================= KONTAKT / RECHTLICHES ================= */
