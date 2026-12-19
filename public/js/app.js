@@ -386,7 +386,8 @@ function homeHTML() {
               <div class="logo">Pflasterbau Beispiel <small>Anfrage</small></div>
               <div class="heroimg"></div>
               <div class="msg" id="msg"><span class="from">Neue Nachricht · Kontaktformular</span>„Wir möchten <span class="hl" id="hl1">45 m²</span> Terrasse neu pflastern lassen. Ist im <span class="hl" id="hl2">Mai</span> noch ein Termin frei?“</div>
-              <div class="reply" id="reply">Antwort des Kunden: „Betonstein“</div>
+              <div class="ask" id="ask"><span class="from">Automatische Rückfrage</span>Gern! Welcher Belag ist geplant, zum Beispiel Betonstein oder Naturstein?</div>
+              <div class="reply" id="reply"><span class="from">Kunde</span>Betonstein, bitte.</div>
             </div>
           </div>
           <div class="agentp a21" id="p21">
@@ -569,7 +570,7 @@ function heroDemo() {
   const st = $("#stage"); if (!st) return;
   const live = $("#stageLive");
   const STEPS = [2, 5, 8, 10];
-  const LABELS = ["Eine Anfrage kommt über die Website an.", "Nr. 21 erkennt 45 m² und Mai und stellt eine Rückfrage zum Belag.", "Nach der Antwort Betonstein bereitet Nr. 24 Positionen vor.", "Entwurf zur Prüfung. Der Ablauf bleibt stehen."];
+  const LABELS = ["Eine Anfrage kommt über die Website an.", "Nr. 21 erkennt 45 m² und Mai und fragt automatisch nach dem Belag.", "Nach der Antwort Betonstein bereitet Nr. 24 Positionen vor.", "Entwurf zur Prüfung. Der Ablauf bleibt stehen."];
   // Kabelpfade aus der echten Lage der Elemente
   function wires() {
     const s = st.getBoundingClientRect();
@@ -584,7 +585,7 @@ function heroDemo() {
   const ro = new ResizeObserver(wires); ro.observe(st); cleanups.push(() => ro.disconnect());
   if (!hasG) return;
   const set0 = () => {
-    gsap.set(["#win", "#p21", "#p24", "#reply", "#q", "#draft", "#l1", "#l2", "#l3"], { opacity: 0 });
+    gsap.set(["#win", "#p21", "#p24", "#ask", "#reply", "#q", "#draft", "#l1", "#l2", "#l3"], { opacity: 0 });
     gsap.set(["#w1", "#w2"], { strokeDasharray: 1, strokeDashoffset: 1 });
     $$(".hl", st).forEach(h => h.classList.remove("on"));
   };
@@ -601,6 +602,7 @@ function heroDemo() {
     .fromTo("#v1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .35, onStart: () => $("#v1").textContent = "45 m²" }, 3.4)
     .fromTo("#v2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .35, onStart: () => $("#v2").textContent = "Mai" }, 3.7)
     .fromTo("#q", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5 }, 4.1)
+    .fromTo("#ask", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5 }, 4.4)
     .addLabel("s2", 5)
     .fromTo("#reply", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: .5 }, 5.1)
     .fromTo("#v3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .35, onStart: () => $("#v3").textContent = "Betonstein" }, 5.7)
