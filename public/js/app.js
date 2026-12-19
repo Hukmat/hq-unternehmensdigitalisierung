@@ -346,7 +346,7 @@ function homeHTML() {
     <svg class="vh-eq" id="vhEq" aria-hidden="true"></svg>
     <img class="vh-sil" id="vhSil" src="media/silhouette.webp" alt="" aria-hidden="true">
     <div class="vh-txt">
-      <h1 id="vh-h" class="vh-h"><span class="l"><span class="w1">Verlässliche</span> KI-Assistenten</span> <span class="l">für Ihren Büroalltag</span></h1>
+      <h1 id="vh-h" class="vh-h"><span class="l"><span class="w1">Verlässliche</span> KI-Assistenten</span> <span class="l">für Ihren Betriebsalltag</span></h1>
       <p class="vh-sub">Wir verbinden KI mit den Regeln Ihres Betriebs. So bleiben Gespräche verlässlich, vom ersten Anruf bis zum fertigen Entwurf.</p>
       <div class="vh-cta"><a class="vbtn cream" href="#anfrage" data-mode="beratung">Beratung buchen</a><a class="vbtn glass" href="#ki-agenten">Agenten ansehen</a></div>
     </div>
@@ -1335,7 +1335,7 @@ function snap() { window.claude?.hot?.snapshot?.(() => ({ anfrage: { mode: anfra
 function start(d) {
   if (d && d.anfrage) Object.assign(anfrage, d.anfrage);
   if (d && d.cat) Object.assign(cat, d.cat);
-  $$("[data-brand]").forEach(b => b.textContent = C.firma);
+  $$("[data-brand]").forEach(b => b.textContent = (innerWidth < 400 ? C.firma.replace("Unternehmens", "Unternehmens\u00AD") : C.firma)); // weiche Trennung nur auf sehr schmalen Handys
   $("#ftr").innerHTML = footerHTML();
   initLenis(); bindDrawer();
   $("#menubtn").addEventListener("click", e => { const n = $("#nav"); const o = n.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded", o); });

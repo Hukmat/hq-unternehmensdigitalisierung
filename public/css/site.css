@@ -68,7 +68,7 @@ img,svg{display:block;max-width:100%}
   .nav.open{display:flex;position:fixed;inset:72px 0 auto 0;flex-direction:column;align-items:stretch;background:var(--paper);padding:12px var(--gut) 24px;border-bottom:1px solid var(--line);box-shadow:0 20px 40px -20px #10172233}
   .nav.open a{padding:14px 8px;font-size:1.15rem;border-bottom:1px solid var(--line);border-radius:0}
 }
-@media(max-width:560px){.brand b{font-size:.88rem;max-width:16ch}.selbtn .lbl{display:none}.mono{width:38px;height:38px}}
+@media(max-width:560px){.brand{gap:8px;min-width:0}.brand b{font-size:.76rem;max-width:12ch}.menubtn,.selbtn{flex:none}.selbtn .lbl{display:none}.mono{width:38px;height:38px}}
 
 /* Page transitions */
 main{display:block;min-height:70vh}
