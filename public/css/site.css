@@ -232,7 +232,7 @@ main{display:block;min-height:70vh}
 
 /* Branchen */
 .ind{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,4vw,56px);align-items:start}
-.indlist{display:flex;flex-wrap:wrap;gap:8px;max-height:480px;overflow:auto;padding:2px}
+.indlist{display:flex;flex-wrap:wrap;gap:8px;max-height:480px;overflow:auto;overscroll-behavior:contain;padding:2px 6px 28px 2px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(#000 calc(100% - 40px),transparent);mask-image:linear-gradient(#000 calc(100% - 40px),transparent)}
 .indlist button{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:.92rem;font-weight:500;transition:border-color .2s,background .2s,color .2s}
 .indlist button:hover{border-color:var(--ink)}
 .indlist button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -243,7 +243,7 @@ main{display:block;min-height:70vh}
 .indres .lnk h4{font-size:1.05rem;margin:4px 0 6px}
 .indres .lnk p{font-size:.9rem;color:var(--ink2);margin:0 0 10px}
 .indres .lnk .note{font-size:.8rem;color:#8a5a00;background:#fff3d6;border-radius:4px;padding:4px 8px;display:inline-block;margin-bottom:8px}
-@media(max-width:900px){.ind{grid-template-columns:1fr}.indlist{max-height:none;flex-wrap:nowrap;overflow-x:auto}.indlist button{white-space:nowrap}.indres .chain{grid-template-columns:1fr}}
+@media(max-width:900px){.ind{grid-template-columns:1fr}.indlist{max-height:none;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;-webkit-mask-image:none;mask-image:none}.indlist button{white-space:nowrap}.indres .chain{grid-template-columns:1fr}}
 
 /* Ablauf horizontal */
 .proc{overflow:hidden}

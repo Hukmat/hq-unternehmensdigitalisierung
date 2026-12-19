@@ -494,7 +494,7 @@ function homeHTML() {
     <div class="wrap">
       <div class="sechead"><h2 id="h-ind" data-kin>Was passt zu Ihrem Betrieb?</h2><p class="reveal">Wählen Sie Ihre Büroart. Sie sehen drei Agenten, die in dieser Reihenfolge zusammenarbeiten.</p></div>
       <div class="ind">
-        <div class="indlist reveal" role="group" aria-label="Büroarten">${H.BUEROARTEN.map(b => `<button aria-pressed="${b.slug === ind.cur}" data-ind="${b.slug}">${esc(b.name)}</button>`).join("")}</div>
+        <div class="indlist reveal" role="group" aria-label="Büroarten" data-lenis-prevent>${H.BUEROARTEN.map(b => `<button aria-pressed="${b.slug === ind.cur}" data-ind="${b.slug}">${esc(b.name)}</button>`).join("")}</div>
         <div class="indres reveal" id="indres" aria-live="polite"></div>
       </div>
     </div>
